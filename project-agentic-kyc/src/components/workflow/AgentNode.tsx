@@ -2,12 +2,13 @@ import { AgentId, AgentMap, AgentMeta, AgentStatus } from "@/lib/investigation";
 import {
   Brain,
   ScanLine,
-  ShieldAlert,
+  ShieldCheck,
   Newspaper,
   Gauge,
   UserCheck,
   CheckCircle2,
-  FileSearch,
+  XCircle,
+  AlertTriangle,
   FileCheck2,
   LucideIcon,
 } from "lucide-react";
@@ -15,14 +16,16 @@ import {
 const ICONS: Record<AgentId, LucideIcon> = {
   PLANNER_AGENT: Brain,
   OCR_AGENT: ScanLine,
-  AML_AGENT: ShieldAlert,
+  AML_AGENT: ShieldCheck,
   ADVERSE_MEDIA_AGENT: Newspaper,
   RISK_AGENT: Gauge,
   HUMAN_REVIEW_AGENT: UserCheck,
   APPROVE_AGENT: CheckCircle2,
-  EDD_AGENT: FileSearch,
+  REJECT_AGENT: XCircle,
+  ESCALATE_AGENT: AlertTriangle,
   COMPLIANCE_AGENT: FileCheck2,
 };
+
 
 const STATUS_CLASS: Record<AgentStatus, string> = {
   IDLE: "status-idle",
@@ -39,8 +42,8 @@ export interface AgentNodeData {
   y: number;
 }
 
-export const NODE_W = 220;
-export const NODE_H = 96;
+export const NODE_W = 224;
+export const NODE_H = 104;
 
 export function AgentNode({
   node,
@@ -58,9 +61,9 @@ export function AgentNode({
   const Icon = ICONS[node.id];
   const statusLabel =
     status === "IDLE" ? "Idle" :
-    status === "RUNNING" ? "Running" :
-    status === "COMPLETED" ? "Complete" :
-    status === "WAITING" ? "Awaiting Review" : "Error";
+    status === "RUNNING" ? "Processing" :
+    status === "COMPLETED" ? "Completed" :
+    status === "WAITING" ? "Review Required" : "Error";
 
   return (
     <div
@@ -68,30 +71,33 @@ export function AgentNode({
       className={`agent-node ${STATUS_CLASS[status]} ${selected ? "selected" : ""}`}
       style={{ position: "absolute", left: node.x, top: node.y, width: NODE_W }}
     >
+      <span className="agent-accent" />
       <div className="flex items-start gap-3">
         <div className="agent-icon">
-          <Icon size={16} />
+          <Icon size={16} strokeWidth={2} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold leading-tight truncate">{node.label}</div>
-          <div className="mt-1 agent-status-pill">
+          <div className="text-[13px] font-semibold leading-tight text-foreground truncate">
+            {node.label}
+          </div>
+          <div className="mt-1.5 agent-status-pill">
             <span className="led" />
             {statusLabel}
           </div>
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[10px] mono text-muted-foreground">
-        <div>
-          <div className="opacity-60">CONF</div>
-          <div className="text-foreground/90">
+      <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1">
+          <span className="opacity-70">Confidence</span>
+          <span className="mono font-semibold text-foreground/85">
             {meta?.confidence !== undefined ? `${meta.confidence}%` : "—"}
-          </div>
+          </span>
         </div>
-        <div className="text-right">
-          <div className="opacity-60">TIME</div>
-          <div className="text-foreground/90">
+        <div className="flex items-center gap-1">
+          <span className="opacity-70">Time</span>
+          <span className="mono font-semibold text-foreground/85">
             {meta?.durationMs ? `${(meta.durationMs / 1000).toFixed(1)}s` : "—"}
-          </div>
+          </span>
         </div>
       </div>
     </div>

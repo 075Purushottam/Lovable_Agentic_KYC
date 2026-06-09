@@ -8,8 +8,10 @@ export type AgentId =
   | "RISK_AGENT"
   | "HUMAN_REVIEW_AGENT"
   | "APPROVE_AGENT"
-  | "EDD_AGENT"
+  | "REJECT_AGENT"
+  | "ESCALATE_AGENT"
   | "COMPLIANCE_AGENT";
+
 
 export type AgentMap = Record<AgentId, AgentStatus>;
 
@@ -49,7 +51,8 @@ export const AGENT_ORDER: AgentId[] = [
   "RISK_AGENT",
   "HUMAN_REVIEW_AGENT",
   "APPROVE_AGENT",
-  "EDD_AGENT",
+  "REJECT_AGENT",
+  "ESCALATE_AGENT",
   "COMPLIANCE_AGENT",
 ];
 
@@ -60,8 +63,9 @@ export const AGENT_LABELS: Record<AgentId, string> = {
   ADVERSE_MEDIA_AGENT: "Adverse Media",
   RISK_AGENT: "Risk Scoring",
   HUMAN_REVIEW_AGENT: "Human Review",
-  APPROVE_AGENT: "Approve",
-  EDD_AGENT: "Enhanced Due Diligence",
+  APPROVE_AGENT: "Approver Agent",
+  REJECT_AGENT: "Rejection Agent",
+  ESCALATE_AGENT: "Escalation Agent",
   COMPLIANCE_AGENT: "Compliance Agent",
 };
 
@@ -73,9 +77,11 @@ export const INITIAL_STATUS: AgentMap = {
   RISK_AGENT: "IDLE",
   HUMAN_REVIEW_AGENT: "IDLE",
   APPROVE_AGENT: "IDLE",
-  EDD_AGENT: "IDLE",
+  REJECT_AGENT: "IDLE",
+  ESCALATE_AGENT: "IDLE",
   COMPLIANCE_AGENT: "IDLE",
 };
+
 
 export const AGENT_DETAILS: Record<AgentId, AgentDetails> = {
   PLANNER_AGENT: {
@@ -127,13 +133,21 @@ export const AGENT_DETAILS: Record<AgentId, AgentDetails> = {
     confidence: "100%",
     risk_impact: "—",
   },
-  EDD_AGENT: {
+  REJECT_AGENT: {
+    input: ["Analyst decision: REJECT"],
+    checks: ["Decision logging", "Customer notification", "Audit trail entry"],
+    finding: "Case rejected by analyst. Application denied.",
+    confidence: "100%",
+    risk_impact: "—",
+  },
+  ESCALATE_AGENT: {
     input: ["Analyst decision: ESCALATE"],
     checks: ["Source of funds review", "Beneficial owner deep dive", "Site visit"],
-    finding: "Enhanced due diligence package triggered.",
+    finding: "Escalated for enhanced due diligence and senior review.",
     confidence: "—",
     risk_impact: "—",
   },
+
   COMPLIANCE_AGENT: {
     input: ["Final case decision", "Full evidence chain"],
     checks: ["Regulatory report", "SAR filing eval", "Case closure"],
@@ -156,7 +170,7 @@ export interface EngineState {
     signals: string[];
   } | null;
   reviewAction: "APPROVE" | "REJECT" | "ESCALATE" | null;
-  selectedRoute: "APPROVE" | "HUMAN_REVIEW" | "EDD" | null;
+  selectedRoute: "APPROVE" | "REJECT" | "ESCALATE" | null;
   phase: "IDLE" | "PRE_REVIEW" | "AWAITING_REVIEW" | "POST_REVIEW" | "DONE";
   meta: Partial<Record<AgentId, AgentMeta>>;
 }

@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle, AlertTriangle } from "lucide-react";
+import { CheckCircle2, XCircle, AlertTriangle, Clock } from "lucide-react";
 
 interface PendingReview {
   caseId: string;
@@ -22,21 +22,51 @@ export function HumanReviewWorkbench({
   return (
     <div className="panel">
       <div className="panel-header">
-        <span><span className="dot" style={{ background: has ? "var(--color-status-waiting)" : undefined, boxShadow: has ? "0 0 8px var(--color-status-waiting)" : undefined }} /> Human Review Queue</span>
-        <span className="normal-case tracking-normal text-[10px]">
-          {has ? "1 awaiting" : "empty"}
+        <span>
+          <span
+            className="dot"
+            style={{
+              background: has ? "var(--color-status-waiting)" : "var(--color-status-idle)",
+            }}
+          />
+          Human Review Queue
+        </span>
+        <span
+          className="normal-case tracking-normal text-[11px] font-medium"
+          style={{ color: has ? "var(--color-status-waiting)" : "var(--color-muted-foreground)" }}
+        >
+          {has ? "1 awaiting decision" : "empty"}
         </span>
       </div>
       <div className="p-4">
         {has ? (
-          <div className="space-y-3 animate-fade-in">
-            <div className="grid grid-cols-3 gap-3">
-              <Stat label="Case ID" value={pendingReview!.caseId} />
-              <Stat label="Risk Score" value={String(pendingReview!.riskScore)} color="var(--color-status-waiting)" />
+          <div className="space-y-4 animate-fade-in">
+            <div
+              className="rounded-lg p-3 flex items-start gap-2.5"
+              style={{
+                background: "color-mix(in oklab, var(--color-status-waiting) 8%, white)",
+                border: "1px solid color-mix(in oklab, var(--color-status-waiting) 28%, var(--color-panel-border))",
+              }}
+            >
+              <Clock size={15} style={{ color: "var(--color-status-waiting)" }} className="mt-0.5 shrink-0" />
+              <div className="text-[12.5px] text-foreground/85 leading-snug">
+                Analyst decision required. Risk model flagged this case for manual review.
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2.5">
+              <Stat label="Case ID" value={pendingReview!.caseId} mono />
+              <Stat
+                label="Risk Score"
+                value={String(pendingReview!.riskScore)}
+                color="var(--color-status-waiting)"
+                bold
+              />
               <Stat label="Status" value="Awaiting" color="var(--color-status-waiting)" />
             </div>
+
             <div>
-              <div className="text-[10px] mono uppercase tracking-widest text-muted-foreground mb-1.5">
+              <div className="text-[10.5px] uppercase tracking-wider text-muted-foreground font-medium mb-1.5">
                 Risk Signals
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -45,21 +75,22 @@ export function HumanReviewWorkbench({
                 ))}
               </div>
             </div>
-            <div className="flex gap-2 pt-2">
-              <button className="btn-ghost btn-approve" onClick={onApprove}>
+
+            <div className="flex gap-2 pt-1">
+              <button className="btn-ghost btn-approve flex-1 justify-center" onClick={onApprove}>
                 <CheckCircle2 size={14} /> Approve
               </button>
-              <button className="btn-ghost btn-reject" onClick={onReject}>
-                <XCircle size={14} /> Reject
+              <button className="btn-ghost btn-escalate flex-1 justify-center" onClick={onEscalate}>
+                <AlertTriangle size={14} /> Escalate
               </button>
-              <button className="btn-ghost btn-escalate" onClick={onEscalate}>
-                <AlertTriangle size={14} /> Escalate to EDD
+              <button className="btn-ghost btn-reject flex-1 justify-center" onClick={onReject}>
+                <XCircle size={14} /> Reject
               </button>
             </div>
           </div>
         ) : (
-          <div className="text-xs text-muted-foreground py-4">
-            No pending reviews. Workflow will pause here when risk is moderate.
+          <div className="text-[12.5px] text-muted-foreground py-3 leading-relaxed">
+            No pending reviews. Cases requiring analyst judgment will appear here.
           </div>
         )}
       </div>
@@ -67,14 +98,32 @@ export function HumanReviewWorkbench({
   );
 }
 
-function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
+function Stat({
+  label,
+  value,
+  color,
+  mono,
+  bold,
+}: {
+  label: string;
+  value: string;
+  color?: string;
+  mono?: boolean;
+  bold?: boolean;
+}) {
   return (
     <div
-      className="rounded-md px-3 py-2"
-      style={{ background: "oklch(0.22 0.03 250 / 0.5)", border: "1px solid var(--color-panel-border)" }}
+      className="rounded-md px-3 py-2 bg-secondary border border-[color:var(--color-panel-border)]"
     >
-      <div className="text-[10px] mono uppercase tracking-widest text-muted-foreground">{label}</div>
-      <div className="mono font-semibold mt-0.5" style={{ color: color ?? "inherit" }}>{value}</div>
+      <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">
+        {label}
+      </div>
+      <div
+        className={`mt-0.5 ${mono ? "mono" : ""}`}
+        style={{ color: color ?? "inherit", fontWeight: bold ? 700 : 600, fontSize: 13 }}
+      >
+        {value}
+      </div>
     </div>
   );
 }

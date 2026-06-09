@@ -1,4 +1,5 @@
-import { Play, RotateCcw } from "lucide-react";
+
+import { Play, RotateCcw, Loader2 } from "lucide-react";
 
 export function ControlPanel({
   onStart,
@@ -11,12 +12,12 @@ export function ControlPanel({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <button className="btn-primary" onClick={onStart} disabled={running}>
-        <Play size={14} fill="currentColor" />
-        {running ? "Investigation Running…" : "Start Investigation"}
-      </button>
-      <button className="btn-ghost" onClick={onReset}>
+      <button className="btn-ghost" onClick={onReset} disabled={running}>
         <RotateCcw size={14} /> Reset
+      </button>
+      <button className="btn-primary" onClick={onStart} disabled={running}>
+        {running ? <Loader2 size={14} className="animate-spin" /> : <Play size={13} fill="currentColor" />}
+        {running ? "Investigating…" : "Start Investigation"}
       </button>
     </div>
   );
