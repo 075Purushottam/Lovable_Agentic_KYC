@@ -10,7 +10,7 @@ interface Edge {
 }
 
 const NODES: AgentNodeData[] = [
-  { id: "PLANNER_AGENT",         label: "Planner Agent",          x: 380, y: 30 },
+  { id: "DOCUMENT_QUALITY_AGENT", label: "Document Validation",          x: 380, y: 30 },
   { id: "OCR_AGENT",             label: "Document Extraction",    x: 380, y: 180 },
   { id: "AML_AGENT",             label: "AML Screening",          x: 200, y: 330 },
   { id: "ADVERSE_MEDIA_AGENT",   label: "Adverse Media",          x: 560, y: 330 },
@@ -23,7 +23,7 @@ const NODES: AgentNodeData[] = [
 ];
 
 const EDGES: Edge[] = [
-  { from: "PLANNER_AGENT", to: "OCR_AGENT" },
+  { from: "DOCUMENT_QUALITY_AGENT", to: "OCR_AGENT" },
   { from: "OCR_AGENT", to: "AML_AGENT" },
   { from: "OCR_AGENT", to: "ADVERSE_MEDIA_AGENT" },
   { from: "AML_AGENT", to: "RISK_AGENT" },

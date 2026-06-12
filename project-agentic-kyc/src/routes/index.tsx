@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ShieldCheck, Sparkles, PanelLeftClose, PanelLeftOpen, ClipboardList } from "lucide-react";
+import { ShieldCheck, Sparkles, PanelLeftClose, PanelLeftOpen, ClipboardList, RotateCcw } from "lucide-react";
 
 import { useInvestigation } from "@/lib/useInvestigation";
 import type { AgentId } from "@/lib/investigation";
@@ -12,8 +12,8 @@ import { StateInspector } from "@/components/panels/StateInspector";
 import { HumanReviewWorkbench } from "@/components/panels/HumanReviewWorkbench";
 import { AgentDetailsDrawer } from "@/components/panels/AgentDetailsDrawer";
 import { InvestigationSidebar } from "@/components/panels/InvestigationSidebar";
-import { ControlPanel } from "@/components/ControlPanel";
-
+// import { ControlPanel } from "@/components/ControlPanel";
+import { DocumentIntake } from "@/components/DocumentIntake";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -86,9 +86,25 @@ function Index() {
             />
           </div>
 
-          <ControlPanel onStart={start} onReset={reset} running={running} />
+          {/* <ControlPanel onStart={start} onReset={reset} running={running} /> */}
+         <button
+            className="btn-ghost"
+            onClick={reset}
+            disabled={running}
+            title="Reset investigation"
+          >
+            <RotateCcw size={14} /> Reset
+          </button>
         </div>
       </header>
+      <div className="max-w-[1600px] mx-auto px-4 lg:px-6 pt-5">
+        <DocumentIntake
+          onStart={(cid) => start(cid)}
+          onReset={reset}
+          running={running}
+          investigationActive={running || state.phase === "AWAITING_REVIEW"}
+        />
+      </div>
 
       <main
         className="max-w-[1600px] mx-auto px-4 lg:px-6 py-5 grid gap-5 transition-[grid-template-columns] duration-300 ease-in-out"

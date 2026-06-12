@@ -1,7 +1,7 @@
 export type AgentStatus = "IDLE" | "RUNNING" | "COMPLETED" | "WAITING" | "ERROR";
 
 export type AgentId =
-  | "PLANNER_AGENT"
+  | "DOCUMENT_QUALITY_AGENT"
   | "OCR_AGENT"
   | "AML_AGENT"
   | "ADVERSE_MEDIA_AGENT"
@@ -44,7 +44,7 @@ export interface AgentDetails {
 }
 
 export const AGENT_ORDER: AgentId[] = [
-  "PLANNER_AGENT",
+  "DOCUMENT_QUALITY_AGENT",
   "OCR_AGENT",
   "AML_AGENT",
   "ADVERSE_MEDIA_AGENT",
@@ -57,8 +57,8 @@ export const AGENT_ORDER: AgentId[] = [
 ];
 
 export const AGENT_LABELS: Record<AgentId, string> = {
-  PLANNER_AGENT: "Planner Agent",
-  OCR_AGENT: "OCR Agent",
+  DOCUMENT_QUALITY_AGENT: "Document Validation",
+  OCR_AGENT: "Document Extraction",
   AML_AGENT: "AML Screening",
   ADVERSE_MEDIA_AGENT: "Adverse Media",
   RISK_AGENT: "Risk Scoring",
@@ -70,7 +70,7 @@ export const AGENT_LABELS: Record<AgentId, string> = {
 };
 
 export const INITIAL_STATUS: AgentMap = {
-  PLANNER_AGENT: "IDLE",
+  DOCUMENT_QUALITY_AGENT: "IDLE",
   OCR_AGENT: "IDLE",
   AML_AGENT: "IDLE",
   ADVERSE_MEDIA_AGENT: "IDLE",
@@ -84,7 +84,7 @@ export const INITIAL_STATUS: AgentMap = {
 
 
 export const AGENT_DETAILS: Record<AgentId, AgentDetails> = {
-  PLANNER_AGENT: {
+  DOCUMENT_QUALITY_AGENT: {
     input: ["Case ID: KYC-3082", "Customer Profile", "Investigation Scope"],
     checks: ["Determine agent sequence", "Allocate resources", "Define risk thresholds"],
     finding: "Standard KYC pipeline plan generated with parallel OCR + AML branches.",
