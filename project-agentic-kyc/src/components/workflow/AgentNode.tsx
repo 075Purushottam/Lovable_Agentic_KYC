@@ -11,10 +11,11 @@ import {
   AlertTriangle,
   FileCheck2,
   LucideIcon,
+  ScanSearch,
 } from "lucide-react";
 
 const ICONS: Record<AgentId, LucideIcon> = {
-  PLANNER_AGENT: Brain,
+  DOCUMENT_QUALITY_AGENT: ScanSearch,
   OCR_AGENT: ScanLine,
   AML_AGENT: ShieldCheck,
   ADVERSE_MEDIA_AGENT: Newspaper,

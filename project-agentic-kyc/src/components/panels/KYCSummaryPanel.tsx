@@ -51,7 +51,7 @@ export function KYCSummaryPanel({ state }: { state: EngineState }) {
   };
 
   const checks: Array<{ label: string; state: CheckState }> = [
-    { label: "Identity Verification", state: map("PLANNER_AGENT") },
+    { label: "Document Validation", state: map("DOCUMENT_QUALITY_AGENT") },
     { label: "Document Extraction", state: map("OCR_AGENT") },
     { label: "AML Screening", state: map("AML_AGENT") },
     { label: "Adverse Media Scan", state: map("ADVERSE_MEDIA_AGENT") },

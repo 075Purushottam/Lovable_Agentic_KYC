@@ -82,12 +82,12 @@ export function useInvestigation() {
     console.log("Received Agent Details:", agentDetails);
   });
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (caseId?: string) => {
     setState({ ...INITIAL_STATE, status: { ...INITIAL_STATE.status }, phase: "PRE_REVIEW", decision: "Investigating" });
     setAgentDetails({});
     setRunning(true);
     try {
-      await startInvestigation();
+      await startInvestigation(caseId);
     } catch (err) {
       console.error(err);
       setRunning(false);
