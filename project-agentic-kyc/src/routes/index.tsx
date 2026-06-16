@@ -13,6 +13,7 @@ import { HumanReviewWorkbench } from "@/components/panels/HumanReviewWorkbench";
 import { AgentDetailsDrawer } from "@/components/panels/AgentDetailsDrawer";
 import { InvestigationSidebar } from "@/components/panels/InvestigationSidebar";
 // import { ControlPanel } from "@/components/ControlPanel";
+import { InvestigationReport } from "@/components/panels/InvestigationReport";
 import { DocumentIntake } from "@/components/DocumentIntake";
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -187,6 +188,7 @@ function Index() {
               agents: state.status,
             }}
           />
+          <InvestigationReport state={state} />
         </aside>
       </main>
 

@@ -173,6 +173,9 @@ export interface EngineState {
   selectedRoute: "APPROVE" | "REJECT" | "ESCALATE" | null;
   phase: "IDLE" | "PRE_REVIEW" | "AWAITING_REVIEW" | "POST_REVIEW" | "DONE";
   meta: Partial<Record<AgentId, AgentMeta>>;
+  caseId: string | null;
+  reportReady: boolean;
+  reportPayload: Record<string, unknown> | null;
 }
 
 export const INITIAL_STATE: EngineState = {
@@ -187,6 +190,9 @@ export const INITIAL_STATE: EngineState = {
   selectedRoute: null,
   phase: "IDLE",
   meta: {},
+  caseId: null,
+  reportReady: false,
+  reportPayload: null
 };
 
 export function nowStamp() {

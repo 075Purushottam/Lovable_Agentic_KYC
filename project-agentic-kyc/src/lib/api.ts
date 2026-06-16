@@ -51,6 +51,29 @@ export async function submitReview(
   return res.json().catch(() => ({}));
 }
 
+
+export function reportUrl(caseId: string): string {
+  return `${BACKEND_URL}/report/${encodeURIComponent(caseId)}`;
+}
+export async function fetchReportPreview(caseId: string): Promise<Record<string, unknown>> {
+  const res = await fetch(`${BACKEND_URL}/report/${encodeURIComponent(caseId)}/preview`);
+  if (!res.ok) throw new Error(`fetchReportPreview failed: ${res.status}`);
+  return res.json();
+}
+export async function downloadReport(caseId: string): Promise<void> {
+  const res = await fetch(reportUrl(caseId));
+  if (!res.ok) throw new Error(`downloadReport failed: ${res.status}`);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `KYC_Investigation_Report_${caseId}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
 export interface UploadDocumentsResponse {
   case_id: string;
   uploaded_documents: string[];
